@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J-Group — Ingénierie informatique au Sénégal | Mën ko, defoo ko, tëlée ko gën!</title>
+<meta name="description" content="J-Group : société d'ingénierie informatique à Dakar. Développement web & mobile, réseaux & systèmes, vidéosurveillance, maintenance, IoT, vente de matériel. Mën ko, defoo ko, tëlée ko gën!">
+<meta property="og:title" content="J-Group — Ingénierie informatique au Sénégal">
+<meta property="og:description" content="Développement, réseaux, vidéosurveillance, maintenance, IoT — et des produits réels comme Yombi via notre filiale J-Tech.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/jgroup-logo.png" type="image/png">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1e2453; --navy-2:#2b3270; --navy-3:#11163a;
+    --accent:#3a5bd9; --accent-2:#5b78e8; --accent-light:#eaeefb;
+    --ink:#1a1f33; --muted:#6b7280; --line:#e6e9f2; --bg:#f5f7fc;
+    --grad:linear-gradient(135deg,#11163a 0%,#1e2453 55%,#2b3270 100%);
+  }
+  *{box-sizing:border-box;}
+  body{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;color:var(--ink);margin:0;}
+  a{text-decoration:none;}
+  .text-navy{color:var(--navy)!important;}
+  .bg-navy{background:var(--navy)!important;}
+  .btn-navy{background:var(--navy);color:#fff;border:none;font-weight:600;}
+  .btn-navy:hover{background:var(--navy-3);color:#fff;}
+  .btn-outline-navy{border:1.5px solid var(--navy);color:var(--navy);font-weight:600;background:#fff;}
+  .btn-outline-navy:hover{background:var(--navy);color:#fff;}
+  .btn-accent{background:var(--accent);color:#fff;border:none;font-weight:600;}
+  .btn-accent:hover{background:#2c47b8;color:#fff;}
+
+  /* ===== NAV ===== */
+  .navbar{background:#fff;box-shadow:0 2px 18px rgba(17,22,58,.07);padding:.6rem 0;}
+  .navbar .logo{height:64px;}
+  .navbar .brand-slogan{font-style:italic;font-weight:600;color:var(--navy);font-size:.78rem;line-height:1.25;
+    margin-left:12px;padding-left:12px;border-left:2px solid var(--accent);}
+  .navbar .nav-link{color:var(--navy)!important;font-weight:600;font-size:.96rem;margin:0 .2rem;}
+  .navbar .nav-link:hover{color:var(--accent)!important;}
+
+  /* ===== HERO ===== */
+  .hero{background:var(--grad);color:#fff;position:relative;overflow:hidden;padding:96px 0 88px;}
+  .hero::before{content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.10) 2px,transparent 2px);background-size:30px 30px;opacity:.6;}
+  .hero .glow{position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;
+    background:radial-gradient(circle,rgba(90,120,232,.35),transparent 65%);}
+  .hero-inner{position:relative;z-index:1;}
+  .hero h1{font-weight:800;font-size:2.9rem;line-height:1.12;letter-spacing:-.5px;}
+  .hero h1 .hl{color:#8ea4ff;}
+  .hero .slogan{font-style:italic;font-size:1.15rem;color:#c7d2ff;margin-top:14px;}
+  .hero .lead2{font-size:1.1rem;color:#dde3fb;max-width:560px;margin-top:14px;}
+  .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.8rem;font-weight:700;color:#8ea4ff;}
+
+  /* ===== SECTIONS ===== */
+  section{padding:78px 0;}
+  .sec-eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;font-weight:700;color:var(--accent);}
+  h2.sec-title{font-weight:800;font-size:2.1rem;color:var(--navy);margin:6px 0 10px;}
+  .sec-sub{color:var(--muted);max-width:620px;}
+
+  /* Services */
+  .svc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 22px;height:100%;
+    transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;}
+  .svc:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(17,22,58,.10);border-color:#cdd5f0;}
+  .svc .ic{width:58px;height:58px;border-radius:14px;background:var(--accent-light);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:16px;}
+  .svc h5{font-weight:700;color:var(--navy);font-size:1.08rem;margin:0 0 6px;}
+  .svc p{color:var(--muted);font-size:.92rem;margin:0;}
+
+  /* À propos */
+  .apropos{background:var(--bg);}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center;}
+  .stat b{display:block;font-size:1.6rem;color:var(--accent);font-weight:800;}
+  .stat span{color:var(--muted);font-size:.86rem;}
+
+  /* Pôle / Yombi */
+  .pole{background:var(--grad);color:#fff;border-radius:22px;padding:42px;position:relative;overflow:hidden;}
+  .pole::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 2px,transparent 2px);background-size:26px 26px;}
+  .pole-inner{position:relative;z-index:1;}
+  .chip{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+    border-radius:30px;padding:5px 14px;font-size:.82rem;font-weight:600;margin-bottom:14px;}
+
+  /* Contact */
+  .contact-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;height:100%;}
+  .ci{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;}
+  .ci i{width:42px;height:42px;border-radius:11px;background:var(--accent-light);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .ci b{display:block;color:var(--navy);}
+  .ci span{color:var(--muted);font-size:.92rem;}
+  .form-control{border:1.5px solid var(--line);border-radius:11px;padding:.7rem .9rem;}
+  .form-control:focus{border-color:var(--accent);box-shadow:0 0 0 .2rem rgba(58,91,217,.12);}
+
+  /* Footer */
+  footer{background:var(--navy-3);color:#cbd2ee;padding:46px 0 26px;}
+  footer .logo-w{height:56px;filter:brightness(0) invert(1);opacity:.95;}
+  footer a{color:#cbd2ee;}
+  footer a:hover{color:#fff;}
+  .foot-sep{border-top:1px solid rgba(255,255,255,.12);margin:24px 0 16px;}
+
+  @media(max-width:768px){ .hero h1{font-size:2.1rem;} .hero{padding:70px 0;} section{padding:56px 0;} .pole{padding:28px;} }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#top">
+      <img class="logo" src="assets/img/jgroup-logo.png" alt="J-Group"
+           onerror="this.outerHTML='&lt;span style=&quot;font-weight:800;font-size:1.5rem;color:#1e2453&quot;&gt;j&lt;span style=&quot;color:#3a5bd9&quot;&gt;Group&lt;/span&gt;&lt;/span&gt;'">
+      <span class="brand-slogan d-none d-md-block">Mën ko, defoo ko,<br>tëlée ko gën!</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="nav">
+      <ul class="navbar-nav align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#apropos">À propos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pole">Nos produits</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-lg-2"><a class="btn btn-navy px-3" href="#contact">Demander un devis</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="top">
+  <div class="glow"></div>
+  <div class="container hero-inner">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <div class="eyebrow">Société d'ingénierie informatique · Dakar</div>
+        <h1 class="mt-3">Nous concevons, déployons et <span class="hl">faisons mieux</span> vos solutions informatiques.</h1>
+        <p class="slogan">« Mën ko, defoo ko, tëlée ko gën! »</p>
+        <p class="lead2">Développement web & mobile, réseaux & systèmes, vidéosurveillance, maintenance, IoT et vente de matériel — un seul partenaire de confiance pour votre structure.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="#contact" class="btn btn-accent btn-lg px-4">Demander un devis</a>
+          <a href="#services" class="btn btn-outline-light btn-lg px-4">Nos services</a>
+        </div>
+      </div>
+      <div class="col-lg-5 text-center d-none d-lg-block">
+        <i class="fas fa-network-wired" style="font-size:13rem;color:rgba(142,164,255,.28)"></i>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="sec-eyebrow">Nos services</div>
+      <h2 class="sec-title">Tout votre informatique, au même endroit</h2>
+      <p class="sec-sub mx-auto">De la ligne de code au câble réseau : nous couvrons l'ensemble de vos besoins, du conseil à la maintenance.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3"><div class="svc"><div class="ic"><i class="fas fa-code"></i></div><h5>Développement Web & Mobile</h5><p>Sites, applications web et mobiles sur mesure, modernes et performants.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="svc"><div class="ic"><i class="fas fa-network-wired"></i></div><h5>Réseaux & Systèmes</h5><p>Conception, câblage et administration de votre infrastructure réseau.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="svc"><div class="ic"><i class="fas fa-palette"></i></div><h5>Infographie</h5><p>Identité visuelle, logos, flyers et supports de communication.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="svc"><div class="ic"><i class="fas fa-screwdriver-wrench"></i></div><h5>Maintenance Informatique</h5><p>Dépannage, entretien et assistance pour garder vos outils opérationnels.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="svc"><div class="ic"><i class="fas fa-video"></i></div><h5>Vidéosurveillance</h5><p>Installation de caméras et de systèmes de surveillance sécurisés.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="svc"><div class="ic"><i class="fas fa-bell-concierge"></i></div><h5>Visiophone</h5><p>Installation de visiophones et de contrôle d'accès pour vos locaux.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="svc"><div class="ic"><i class="fas fa-desktop"></i></div><h5>Vente de Matériel</h5><p>Fourniture d'équipements et de matériels informatiques de qualité.</p></div></div>
+      <div class="col-md-6 col-lg-3"><div class="svc"><div class="ic"><i class="fas fa-microchip"></i></div><h5>Systèmes embarqués & IoT</h5><p>Conception et installation de solutions connectées et objets intelligents.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== À PROPOS ===== -->
+<section id="apropos" class="apropos">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="sec-eyebrow">À propos</div>
+        <h2 class="sec-title">J-Group, votre partenaire de confiance</h2>
+        <p class="text-muted">Basée à Dakar (Yeumbeul Nord), <strong>J-Group</strong> est une société d'ingénierie informatique qui accompagne entreprises, institutions et structures de santé dans leur transformation numérique.</p>
+        <p class="text-muted">Chaque projet est mené avec rigueur et engagement, du premier conseil jusqu'au suivi — avec une seule exigence : toujours faire mieux.</p>
+        <div class="row g-3 mt-2">
+          <div class="col-4"><div class="stat"><b>8</b><span>domaines d'expertise</span></div></div>
+          <div class="col-4"><div class="stat"><b>2024</b><span>année de création</span></div></div>
+          <div class="col-4"><div class="stat"><b>Dakar</b><span>basés au Sénégal</span></div></div>
+        </div>
+      </div>
+      <div class="col-lg-6 text-center">
+        <i class="fas fa-handshake-angle" style="font-size:11rem;color:#cdd5f0"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PÔLE / YOMBI ===== -->
+<section id="pole">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="sec-eyebrow">Notre filiale technologique</div>
+      <h2 class="sec-title">Nous ne faisons pas que des services — nous créons des produits</h2>
+    </div>
+    <div class="pole">
+      <div class="pole-inner row align-items-center g-4">
+        <div class="col-lg-8">
+          <div class="chip"><i class="fas fa-cube me-1"></i> J-Tech · filiale de J-Group</div>
+          <h3 class="fw-bold">Yombi, notre logiciel de gestion hospitalière</h3>
+          <p class="mb-3" style="color:#dde3fb;max-width:640px">
+            Notre filiale <strong>J-Tech</strong> conçoit des logiciels métier. Sa réalisation phare :
+            <strong>Yombi</strong>, l'ERP qui digitalise toute la gestion d'une structure de santé —
+            patients, consultations, pharmacie, facturation, mère-enfant, RH et comptabilité.
+            La preuve concrète de notre capacité à livrer des produits aboutis.
+          </p>
+          <a href="https://yombi.sn" target="_blank" rel="noopener" class="btn btn-light px-4 fw-bold">
+            Découvrir Yombi <i class="fas fa-arrow-up-right-from-square ms-1"></i>
+          </a>
+        </div>
+        <div class="col-lg-4 text-center d-none d-lg-block">
+          <i class="fas fa-heart-pulse" style="font-size:8rem;color:rgba(255,255,255,.18)"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="apropos">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="sec-eyebrow">Contact</div>
+      <h2 class="sec-title">Parlons de votre projet</h2>
+      <p class="sec-sub mx-auto">Un besoin, une question, un devis ? Écrivez-nous — nous répondons rapidement.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="contact-card">
+          <div class="ci"><i class="fas fa-location-dot"></i><div><b>Adresse</b><span>Yeumbeul Nord, Darou Salam 8, derrière marché Fatou Doumbia — Dakar, Sénégal</span></div></div>
+          <div class="ci"><i class="fas fa-phone"></i><div><b>Téléphone</b><span>+221 70 758 97 65<br>+221 78 837 06 60</span></div></div>
+          <div class="ci"><i class="fas fa-envelope"></i><div><b>E-mail</b><span>contact.jgroup24@gmail.com</span></div></div>
+          <div class="d-flex gap-2 mt-3">
+            <a href="https://wa.me/221707589765" class="btn btn-accent flex-fill"><i class="fab fa-whatsapp me-1"></i> WhatsApp</a>
+            <a href="tel:+221707589765" class="btn btn-outline-navy flex-fill"><i class="fas fa-phone me-1"></i> Appeler</a>
+          </div>
+          <div class="text-muted mt-3" style="font-size:.78rem">RC : SN.DKR.2024.A.16664 · NINEA : 011228203</div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="contact-card">
+          <!-- Formulaire Web3Forms (fonctionne sur GitHub Pages). Remplacer la clé ci-dessous. -->
+          <form action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="VOTRE_CLE_WEB3FORMS">
+            <input type="hidden" name="subject" value="Nouveau message depuis le site J-Group">
+            <input type="hidden" name="from_name" value="Site J-Group">
+            <div class="row g-3">
+              <div class="col-md-6"><input class="form-control" type="text" name="nom" placeholder="Votre nom" required></div>
+              <div class="col-md-6"><input class="form-control" type="tel" name="telephone" placeholder="Téléphone"></div>
+              <div class="col-12"><input class="form-control" type="email" name="email" placeholder="E-mail" required></div>
+              <div class="col-12">
+                <select class="form-control" name="service">
+                  <option value="">Service concerné…</option>
+                  <option>Développement Web & Mobile</option>
+                  <option>Réseaux & Systèmes</option>
+                  <option>Infographie</option>
+                  <option>Maintenance Informatique</option>
+                  <option>Vidéosurveillance</option>
+                  <option>Visiophone</option>
+                  <option>Vente de Matériel</option>
+                  <option>Systèmes embarqués & IoT</option>
+                </select>
+              </div>
+              <div class="col-12"><textarea class="form-control" name="message" rows="4" placeholder="Votre message…" required></textarea></div>
+              <div class="col-12"><button type="submit" class="btn btn-navy px-4">Envoyer le message <i class="fas fa-paper-plane ms-1"></i></button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5">
+        <img class="logo-w" src="assets/img/jgroup-logo.png" alt="J-Group"
+             onerror="this.outerHTML='&lt;span style=&quot;font-weight:800;font-size:1.4rem;color:#fff&quot;&gt;jGroup&lt;/span&gt;'">
+        <p class="mt-3" style="opacity:.8;max-width:320px">Société d'ingénierie informatique à Dakar. « Mën ko, defoo ko, tëlée ko gën! »</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <h6 class="text-white fw-bold mb-3">Navigation</h6>
+        <div class="d-flex flex-column gap-2">
+          <a href="#services">Services</a>
+          <a href="#apropos">À propos</a>
+          <a href="#pole">Nos produits</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="col-6 col-md-4">
+        <h6 class="text-white fw-bold mb-3">Contact</h6>
+        <div class="d-flex flex-column gap-2">
+          <a href="mailto:contact.jgroup24@gmail.com"><i class="fas fa-envelope me-2"></i>contact.jgroup24@gmail.com</a>
+          <a href="https://wa.me/221707589765"><i class="fab fa-whatsapp me-2"></i>+221 70 758 97 65</a>
+          <span style="opacity:.8"><i class="fas fa-phone me-2"></i>+221 78 837 06 60</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot-sep"></div>
+    <div class="d-flex flex-wrap justify-content-between" style="opacity:.75;font-size:.82rem">
+      <span>© <span id="year"></span> J-Group — Tous droits réservés. RC : SN.DKR.2024.A.16664 · NINEA : 011228203</span>
+      <span>Mën ko, defoo ko, tëlée ko gën!</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
